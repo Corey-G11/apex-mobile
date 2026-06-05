@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "APEX // MKT",
+    "slug": "apex-mkt",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#08090b",
+    "splash": {
+      "backgroundColor": "#08090b",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.autoapex.mkt"
+    },
+    "android": {
+      "package": "dev.autoapex.mkt",
+      "adaptiveIcon": {
+        "backgroundColor": "#08090b"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
