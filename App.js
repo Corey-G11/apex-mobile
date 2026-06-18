@@ -18,26 +18,26 @@ const STORAGE_KEY = "apex_terminal_garage_v2";
 
 /* ---------- palette (APEX Terminal) ---------- */
 const C = {
-  bg: "#08090b",
-  panel: "#0f1216",
-  panel2: "#141820",
-  border: "#222831",
-  text: "#e8edf2",
-  muted: "#8b97a6",
-  faint: "#5a6573",
-  green: "#34e89e",
-  greenBright: "#4dffb0",
-  amber: "#ffc24b",
-  red: "#ff6b6b",
-  cyan: "#5ad1ff",
+  bg: "#071B1E",
+  panel: "#0A2A28",
+  panel2: "#103F46",
+  border: "#1C4F54",
+  text: "#F2EDE1",
+  muted: "#AFC4BA",
+  faint: "#6F8881",
+  green: "#5FCFA0",
+  greenBright: "#7FE6B8",
+  amber: "#D8C08A",
+  red: "#C45B5B",
+  cyan: "#D8C08A",
 };
 
 const TIERS = {
-  great: { word: "GREAT DEAL", color: C.greenBright },
-  below: { word: "BELOW MARKET", color: C.green },
-  market: { word: "AT MARKET", color: C.amber },
-  above: { word: "ABOVE MARKET", color: "#ff9f45" },
-  over: { word: "OVERPRICED", color: C.red },
+  great: { word: "GREAT DEAL", color: "#7FE6B8" },
+  below: { word: "BELOW MARKET", color: "#5FCFA0" },
+  market: { word: "AT MARKET", color: "#D8C08A" },
+  above: { word: "ABOVE MARKET", color: "#C9A24B" },
+  over: { word: "OVERPRICED", color: "#C45B5B" },
 };
 
 /* ---------- helpers ---------- */
@@ -562,10 +562,14 @@ function Stat({ label, value, color }) {
 
 /* ---------- styles ---------- */
 const mono = Platform.select({ ios: "Menlo", android: "monospace", default: "monospace" });
+// Regal serif display face for headings/prices (Emerald Dynasty theme).
+// Dependency-free, runs out of the box. For exact parity with the web app's
+// 'Cormorant Garamond', load '@expo-google-fonts/cormorant-garamond' and swap this.
+const serif = Platform.select({ ios: "Georgia", android: "serif", default: "serif" });
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: C.bg },
   header: { paddingHorizontal: 18, paddingTop: 14, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: C.border },
-  brand: { color: C.text, fontSize: 26, fontWeight: "800", letterSpacing: 1 },
+  brand: { color: C.text, fontSize: 28, fontWeight: "700", letterSpacing: 1, fontFamily: serif },
   brandMkt: { color: C.greenBright, fontSize: 16, fontWeight: "700", fontFamily: mono },
   live: { flexDirection: "row", alignItems: "center", marginLeft: "auto" },
   liveDot: { width: 7, height: 7, borderRadius: 7, backgroundColor: C.greenBright, marginRight: 5 },
@@ -574,11 +578,11 @@ const styles = StyleSheet.create({
   stats: { flexDirection: "row", gap: 10, marginTop: 14 },
   stat: { flex: 1, backgroundColor: C.panel, borderWidth: 1, borderColor: C.border, borderRadius: 12, padding: 11 },
   statLabel: { color: C.faint, fontSize: 9, fontFamily: mono, letterSpacing: 1 },
-  statValue: { color: C.text, fontSize: 20, fontWeight: "800", marginTop: 3 },
+  statValue: { color: C.text, fontSize: 21, fontWeight: "700", marginTop: 3, fontFamily: serif },
 
   sortRow: { flexDirection: "row", gap: 8, paddingHorizontal: 14, paddingTop: 12 },
   sortTab: { flex: 1, paddingVertical: 9, borderRadius: 9, borderWidth: 1, borderColor: C.border, alignItems: "center", backgroundColor: C.panel },
-  sortTabOn: { borderColor: C.greenBright, backgroundColor: "rgba(77,255,176,0.08)" },
+  sortTabOn: { borderColor: C.greenBright, backgroundColor: "rgba(127,230,184,0.08)" },
   sortText: { color: C.muted, fontSize: 10.5, fontFamily: mono, letterSpacing: 0.5 },
   sortTextOn: { color: C.greenBright },
 
@@ -587,16 +591,16 @@ const styles = StyleSheet.create({
   emptyText: { color: C.faint, textAlign: "center", marginTop: 12, lineHeight: 20, fontSize: 13 },
 
   card: { backgroundColor: C.panel, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 16, marginBottom: 12 },
-  cardTop: { borderColor: C.greenBright, shadowColor: C.greenBright, shadowOpacity: 0.3, shadowRadius: 14, shadowOffset: { width: 0, height: 4 } },
+  cardTop: { borderColor: C.greenBright, shadowColor: C.greenBright, shadowOpacity: 0.18, shadowRadius: 14, shadowOffset: { width: 0, height: 4 } },
   topBadge: { position: "absolute", top: -1, left: 16, backgroundColor: C.greenBright, paddingHorizontal: 9, paddingVertical: 3, borderBottomLeftRadius: 8, borderBottomRightRadius: 8 },
   topBadgeText: { color: "#04120c", fontSize: 9.5, fontWeight: "800", fontFamily: mono, letterSpacing: 0.5 },
   cardHead: { flexDirection: "row", alignItems: "flex-start", marginTop: 6 },
   sym: { color: C.faint, fontFamily: mono, fontSize: 10.5, letterSpacing: 0.5 },
-  title: { color: C.text, fontSize: 19, fontWeight: "800", marginTop: 2 },
+  title: { color: C.text, fontSize: 20, fontWeight: "700", marginTop: 2, fontFamily: serif },
   metaRow: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 5, flexWrap: "wrap" },
   meta: { color: C.muted, fontSize: 11, fontFamily: mono },
   tag: { color: C.cyan, fontSize: 9.5, fontFamily: mono, borderWidth: 1, borderColor: C.border, borderRadius: 5, paddingHorizontal: 5, paddingVertical: 1 },
-  price: { color: C.text, fontSize: 22, fontWeight: "800" },
+  price: { color: C.text, fontSize: 24, fontWeight: "700", fontFamily: serif },
   priceLabel: { color: C.faint, fontSize: 9, fontFamily: mono, letterSpacing: 0.5, marginTop: 1 },
 
   statusRow: { flexDirection: "row", alignItems: "center", marginTop: 12 },
@@ -611,7 +615,7 @@ const styles = StyleSheet.create({
   rangeEdge: { color: C.faint, fontSize: 9.5, fontFamily: mono },
   rangeTrack: { height: 6, borderRadius: 6, backgroundColor: C.panel2, position: "relative", overflow: "visible" },
   rangeAvg: { position: "absolute", top: -3, width: 2, height: 12, backgroundColor: C.muted, borderRadius: 2 },
-  rangeDot: { position: "absolute", top: -3, width: 12, height: 12, borderRadius: 12, backgroundColor: C.greenBright, marginLeft: -6, shadowColor: C.greenBright, shadowOpacity: 0.9, shadowRadius: 6 },
+  rangeDot: { position: "absolute", top: -3, width: 12, height: 12, borderRadius: 12, backgroundColor: C.greenBright, marginLeft: -6, shadowColor: C.greenBright, shadowOpacity: 0.45, shadowRadius: 6 },
 
   sourceRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 13 },
   source: { color: C.faint, fontSize: 9.5, fontFamily: mono, letterSpacing: 0.5 },
@@ -621,17 +625,17 @@ const styles = StyleSheet.create({
   fetchBtn: { marginTop: 12 },
   fetchBtnText: { color: C.green, fontFamily: mono, fontSize: 11 },
 
-  fab: { position: "absolute", right: 18, bottom: 28, backgroundColor: C.greenBright, borderRadius: 14, paddingHorizontal: 20, paddingVertical: 14, shadowColor: C.greenBright, shadowOpacity: 0.35, shadowRadius: 16, shadowOffset: { width: 0, height: 8 } },
+  fab: { position: "absolute", right: 18, bottom: 28, backgroundColor: C.greenBright, borderRadius: 14, paddingHorizontal: 20, paddingVertical: 14, shadowColor: C.greenBright, shadowOpacity: 0.22, shadowRadius: 16, shadowOffset: { width: 0, height: 8 } },
   fabText: { color: "#04120c", fontWeight: "800", fontFamily: mono, fontSize: 13, letterSpacing: 0.5 },
 
-  overlay: { flex: 1, backgroundColor: "rgba(4,5,7,0.72)", justifyContent: "flex-end" },
+  overlay: { flex: 1, backgroundColor: "rgba(7,27,30,0.72)", justifyContent: "flex-end" },
   sheet: { backgroundColor: C.panel, borderTopLeftRadius: 20, borderTopRightRadius: 20, borderWidth: 1, borderColor: C.border, padding: 18, paddingBottom: 34 },
   sheetHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   sheetTitle: { color: C.green, fontFamily: mono, fontSize: 12, fontWeight: "700", letterSpacing: 0.5 },
   fieldLabel: { color: C.faint, fontSize: 9.5, fontFamily: mono, letterSpacing: 0.5, marginBottom: 5 },
   input: { backgroundColor: C.panel2, borderWidth: 1, borderColor: C.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 11, color: C.text, fontFamily: mono, fontSize: 14 },
   seg: { flex: 1, paddingVertical: 11, borderRadius: 10, borderWidth: 1, borderColor: C.border, alignItems: "center", backgroundColor: C.panel2 },
-  segOn: { borderColor: C.greenBright, backgroundColor: "rgba(77,255,176,0.08)" },
+  segOn: { borderColor: C.greenBright, backgroundColor: "rgba(127,230,184,0.08)" },
   segText: { color: C.muted, fontFamily: mono, fontSize: 12 },
   segTextOn: { color: C.greenBright },
 
